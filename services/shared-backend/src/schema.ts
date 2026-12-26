@@ -8211,6 +8211,11 @@ export const surveyAggregateResultTable = pgTable(
             t.surveyAggregateSnapshotId,
         ),
         index("survey_aggregate_result_group_idx").on(t.groupId),
+        index("survey_aggregate_result_candidate_idx").on(t.candidateId),
+        index("survey_aggregate_result_question_idx").on(
+            t.surveyAggregateQuestionId,
+        ),
+        index("survey_aggregate_result_option_idx").on(t.surveyAggregateOptionId),
     ],
 );
 
@@ -8551,6 +8556,9 @@ export const opinionGroupCandidateOpinionMetricsTable = pgTable(
     (t) => [
         unique("opinion_group_candidate_opinion_metrics_unique").on(
             t.candidateId,
+            t.analysisSnapshotOpinionId,
+        ),
+        index("opinion_group_candidate_metrics_opinion_idx").on(
             t.analysisSnapshotOpinionId,
         ),
         check(
@@ -9051,6 +9059,9 @@ export const opinionGroupOpinionStatsTable = pgTable(
     (t) => [
         unique("opinion_group_opinion_stats_unique").on(
             t.groupId,
+            t.analysisSnapshotOpinionId,
+        ),
+        index("opinion_group_opinion_stats_opinion_idx").on(
             t.analysisSnapshotOpinionId,
         ),
         index("opinion_group_opinion_stats_representative_idx")

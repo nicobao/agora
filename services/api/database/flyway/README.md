@@ -222,6 +222,13 @@ preserves pending moderation targets. V0146–V0147 preserve the input label
 on pinned exports, permanently remove Live QV plural batches and their derived
 rankings, and drop the input-mode enum. Existing export files are unchanged.
 
+V0147.1.1 indexes the foreign keys checked during Mapping cleanup. If an
+earlier release already applied V0147.2 or later, keep writers stopped and
+check `pnpm db:info`. Only if V0147.1.1 is the sole skipped version and
+history otherwise matches, run `pnpm db:migrate -outOfOrder=true` once.
+Verify V0147.1.1 appears in `pnpm db:info` and validate normally. Never
+repair the history to skip the index migration.
+
 V0147.1–V0147.3 permanently remove superseded non-checkpoint snapshots and
 their unused calculation data across comparison, Mapping and QV activities.
 Mapping cleanup removes description jobs and language requests for retired
